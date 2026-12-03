@@ -98,3 +98,26 @@ create (`1. ChromaDB/`, `3. LlamaIndex/`; drive-push syncs the working tree), th
 ## Open (as of 2026-11-22)
 
 See `training-ops/filming/vector-databases/FILMING_PLAN_2026-11.md`, section "Still open".
+
+## Translations (Czech, Slovak) and the Drive language folders
+
+Since 2026-12-03 the shared Drive folder `4. Vector Databases (SYNCED)/course_materials (shared)` holds three
+language folders, each with the usual course structure: `EN - English` (this repo, mapping key
+`vector-databases`), `CZ - Čeština` (`translations/cs/`, key `vector-databases-cs`) and `SK - Slovenčina`
+(`translations/sk/`, key `vector-databases-sk`). Wherever this file names the Drive folder of the course,
+the English files now sit one level deeper, in `EN - English`.
+
+- **`translations/<lang>/` is GENERATED. Never edit it by hand.** The translated text lives in
+  `training-ops/translations/vector-databases/<lang>/tr/`; `training-ops/translations/nbtr.py build vector-databases <lang>`
+  rebuilds the whole folder (translated notebooks `*_CESTINA.ipynb` / `*_SLOVENCINA.ipynb` with
+  their own Colab badge, plus copies of everything else the course ships).
+- Only markdown cells and `#` comments are translated; code, names, prompts, outputs and cell
+  metadata (collapsed sections included) are identical to the English notebook. The builder
+  rejects anything else.
+- **A change to an English notebook is not finished until both translations are refreshed**,
+  a plain re-execution included: `nbtr.py extract vector-databases`, re-translate the changed blocks in
+  both `tr/` folders, `build` and `verify` for `cs` and `sk`, commit and push this repo, then
+  drive-push the three keys. `nbtr.py status` shows what is behind; `/wrap-up` runs it.
+  Full recipe: `training-ops/translations/README.md`.
+- Tools that walk the repo for notebooks (executors, linters, corner-strip tests) must skip
+  `translations/`.

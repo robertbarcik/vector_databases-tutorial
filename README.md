@@ -4,6 +4,15 @@ Companion notebooks for the vector-databases module of Robert Barcik's GenAI eng
 
 Default model in the notebooks that call OpenAI: `gpt-6-luna` (about 0.10 USD per million input tokens); embeddings are Chroma's free local model, `text-embedding-3-small`, or a model hosted by Pinecone. A whole module costs cents.
 
+## Languages
+
+The notebooks are written in English. The whole course is also available in two translations: the explanations and the code comments are translated, while the code, the prompts and the saved outputs stay exactly as in the English original.
+
+- 🇨🇿 **Čeština:** [`translations/cs/`](translations/cs/)
+- 🇸🇰 **Slovenčina:** [`translations/sk/`](translations/sk/)
+
+Each translated notebook has its own "Open in Colab" badge. The translations were made with AI (Claude) and checked automatically so that only comments changed in the code; where a phrase is unclear, the English original decides.
+
 ## Modules
 
 | # | Folder | Notebooks | What it covers | Needs |
