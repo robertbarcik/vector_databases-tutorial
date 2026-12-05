@@ -1,0 +1,58 @@
+# Retrieval challenge
+
+**Make the search find the right document.**
+
+Hanatek is an IT services company with twelve sites, a service desk and a knowledge base of 449 documents in Czech, English and a little Slovak: site guides, customer runbooks, error references, policies with their whole version history, help-desk articles, incident reports and a dozen long handbooks.
+
+Thirty questions come with the right document for each. The starter finds it for 5 of 30. How far do you get in an hour?
+
+## Start
+
+**Colab:** open [`Retrieval_Challenge.ipynb`](Retrieval_Challenge.ipynb) with the badge at its top and run it.
+
+**Local:**
+
+```bash
+pip install chromadb==1.5.9
+python starter.py
+```
+
+The starter needs no API key. Use any tool or assistant you like.
+
+## The rule
+
+Your `search(question)` returns at most five `doc_id`s, best first.
+
+- **Hit:** one of the right documents is in the list, and none of its outdated versions is.
+- **A question without an answer in the knowledge base:** the only hit is an empty list.
+
+```python
+import challenge
+
+def search(question: str) -> list[str]:
+    ...
+
+challenge.score(search)                          # the public set, as often as you like
+challenge.score(search, hidden="the passphrase") # the hidden set, once, near the end
+```
+
+The scorer prints one row per kind of question and says why that kind is hard. That table is your map.
+
+## Extra levels
+
+- **Fast:** keep your score with a median under one second per question.
+- **The passage, not only the document:** `challenge.score_passages(search_passages)`, see the notebook.
+- **No key:** reach your score without a paid API.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `Retrieval_Challenge.ipynb` | the starter as a notebook |
+| `starter.py` | the same as a plain file |
+| `challenge.py` | data loading and the scorer (standard library only) |
+| `corpus.jsonl` | the knowledge base: `doc_id`, `title`, `lang`, `type`, `status`, `updated`, `text` |
+| `questions_public.jsonl` | 30 questions with `gold` (right documents) and `forbidden` (outdated versions) |
+| `questions_hidden.enc` | 30 more, encrypted until the passphrase is announced |
+
+The company, its people and its customers are invented. The texts were written with a language model from a fixed set of facts.

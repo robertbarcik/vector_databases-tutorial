@@ -1,0 +1,30 @@
+{"id": "P01", "question": "Mám tu hlášku DSK-5136. Co s tím?", "category": "exact_code", "gold": ["DOC-0023"], "forbidden": [], "evidence": ""}
+{"id": "P02", "question": "Uživateli vyskakuje HLD-7388, jak mám postupovat?", "category": "exact_code", "gold": ["DOC-0407"], "forbidden": [], "evidence": ""}
+{"id": "P03", "question": "Mám tu hlášku TNL-2317. Co s tím?", "category": "exact_code", "gold": ["DOC-0007"], "forbidden": [], "evidence": ""}
+{"id": "P04", "question": "Ke které pobočce patří hostovská VLAN 967?", "category": "exact_code", "gold": ["DOC-0161"], "forbidden": [], "evidence": ""}
+{"id": "P05", "question": "Komu patří pohotovostní číslo +420 547 275 425?", "category": "exact_code", "gold": ["DOC-0373"], "forbidden": [], "evidence": ""}
+{"id": "P06", "question": "Jaké reakční doby platí pro smlouvu SML-2022-0770?", "category": "exact_code", "gold": ["DOC-0345"], "forbidden": [], "evidence": ""}
+{"id": "P07", "question": "Jakou tiskárnu mají v Liberci?", "category": "near_duplicate", "gold": ["DOC-0041"], "forbidden": [], "evidence": "Brother MFC-L9670CDN"}
+{"id": "P08", "question": "Jak rychlé je připojení k internetu v Bratislavě?", "category": "near_duplicate", "gold": ["DOC-0382"], "forbidden": [], "evidence": "10000"}
+{"id": "P09", "question": "Kde je v Jihlavě lékárnička?", "category": "near_duplicate", "gold": ["DOC-0303"], "forbidden": [], "evidence": "2. patro, kuchyňka u zasedací místnosti Dyje"}
+{"id": "P10", "question": "Kdo má klíč od serverovny v Ostravě?", "category": "near_duplicate", "gold": ["DOC-0257"], "forbidden": [], "evidence": "Michaela Matoušková"}
+{"id": "P11", "question": "Kam se ukládají zálohy u kamenického dopravního podniku?", "category": "near_duplicate", "gold": ["DOC-0210"], "forbidden": [], "evidence": "pásková knihovna LTO-8 u zákazníka"}
+{"id": "P12", "question": "Kdo je account manager u Hrubeše?", "category": "near_duplicate", "gold": ["DOC-0013"], "forbidden": [], "evidence": "Kateřina Šťastná"}
+{"id": "P13", "question": "Kdo schvaluje seznam záplat u Strojíren Bělá?", "category": "near_duplicate", "gold": ["DOC-0371"], "forbidden": [], "evidence": "Lenka Růžičková"}
+{"id": "P14", "question": "Jak smím poslat důvěrná data někomu mimo firmu?", "category": "versions", "gold": ["DOC-0259"], "forbidden": ["DOC-0249", "DOC-0220", "DOC-0318"], "evidence": "jen přes portál Trezor s vypršením odkazu do 3 dní"}
+{"id": "P15", "question": "Kolik dní v týdnu můžu pracovat z domu?", "category": "versions", "gold": ["DOC-0110"], "forbidden": ["DOC-0428", "DOC-0152", "DOC-0201", "DOC-0276"], "evidence": ""}
+{"id": "P16", "question": "Jaký správce hesel máme používat?", "category": "versions", "gold": ["DOC-0187", "DOC-0134"], "forbidden": ["DOC-0312", "DOC-0263", "DOC-0105", "DOC-0071", "DOC-0273"], "evidence": "1Password Business"}
+{"id": "P17", "question": "Jaká byla lhůta pro nahlášení bezpečnostního incidentu v roce 2023?", "category": "versions", "gold": ["DOC-0057"], "forbidden": [], "evidence": "do 4 hodin"}
+{"id": "P18", "question": "Kolik stojí služba Hlídané pracoviště za jednu stanici?", "category": "long_doc", "gold": ["DOC-0062"], "forbidden": [], "evidence": "Služba Hlídané pracoviště stojí 420 Kč za stanici měsíčně."}
+{"id": "P19", "question": "Od které verze DeskPointu se SLA časovače zastavují o státních svátcích?", "category": "long_doc", "gold": ["DOC-0190"], "forbidden": [], "evidence": "Since version 8.7 the SLA timers pause on public holidays of the customer's country."}
+{"id": "P20", "question": "Jak často mám nárok na příspěvek na brýle k monitoru?", "category": "long_doc", "gold": ["DOC-0256"], "forbidden": [], "evidence": "Na příspěvek 2 500 Kč na brýle k monitoru má zaměstnanec nárok jednou za dva roky."}
+{"id": "P21", "question": "Kolik korun dělá stravenkový paušál za odpracovaný den?", "category": "long_doc", "gold": ["DOC-0202"], "forbidden": [], "evidence": "Stravenkový paušál činí 118 Kč za každý odpracovaný den."}
+{"id": "P22", "question": "ahoj, v telefonu mam vsechny lidi dvakrat az trikrat, od kazdyho jedno jmeno vickrat za sebou. jak se toho zbavim a nesmazu si to cely?", "category": "colloquial", "gold": ["DOC-0141"], "forbidden": [], "evidence": ""}
+{"id": "P23", "question": "ahoj, v hotelu se mi u kazde stranky zobrazuje cervena stranka ze spojeni neni soukrome, je to nebezpecne nebo se to da prokliknout?", "category": "colloquial", "gold": ["DOC-0040"], "forbidden": [], "evidence": ""}
+{"id": "P24", "question": "ahoj, u zakaznika nenabehne pod, pise ze ceka na nejaky disk a ten se vubec nevytvori uz dvacet minut, kde se mrknout na duvod?", "category": "colloquial", "gold": ["DOC-0384"], "forbidden": [], "evidence": ""}
+{"id": "P25", "question": "na serveru je disk /srv plny na 100 procent ale vim ze na nem je jeste volne misto, jak to rozsirim bez restartu nebo odpojeni?", "category": "colloquial", "gold": ["DOC-0150"], "forbidden": [], "evidence": ""}
+{"id": "P26", "question": "Jak dlouho trval výpadek systému Hlídka v Plzni v září 2026?", "category": "incident", "gold": ["DOC-0069"], "forbidden": [], "evidence": "398"}
+{"id": "P27", "question": "Jak dlouho trval výpadek systému Fakturon u teplárny v Rokytné v únoru 2025?", "category": "incident", "gold": ["DOC-0182"], "forbidden": [], "evidence": "247"}
+{"id": "P28", "question": "Kolik parkovacích míst má firma v Ústí nad Labem?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "P29", "question": "Do kolika minut musíme reagovat na prioritu 1 u zákazníka Sklárny Karolinka?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "P30", "question": "Jaká jsou pravidla pro soukromé jízdy služebním autem?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}

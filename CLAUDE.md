@@ -46,6 +46,26 @@ holds the shared key cell). **Change a built notebook in its builder, rebuild, r
 hand edit of the .ipynb is lost at the next build. Lecture notes and the filming plan:
 `training-ops/filming/vector-databases/`.
 
+## Retrieval challenge (`Challenge_Retrieval/`, since 2026-12-05)
+
+A scored hands-on, not a lecture: no numbered sections, no video, no chapter number (chapter 6 is
+taken by the closing video). Built for a live training in December 2026 as a permanent extension.
+
+- Files: `Retrieval_Challenge.ipynb` (starter, executed, no key), `starter.py` (same as a plain
+  file), `challenge.py` (loading + scorer, standard library only), `corpus.jsonl` (449 documents
+  of the invented company Hanatek), `questions_public.jsonl`, `questions_hidden.enc`, `README.md`.
+- **Everything except the notebook builder is generated** by
+  `training-ops/filming/challenges/retrieval/` (`build_corpus.py` → `build_questions.py` →
+  `qa_pool.py` → `export_challenge.py`); the notebook by
+  `training-ops/filming/vector-databases/build/build_challenge_nb.py`. Never edit the data files
+  by hand: a question's right document is known only through the builder. `challenge.py` IS the
+  source (the exporter imports it to encrypt the hidden set).
+- The hidden set's passphrase is in the builder folder (private repo), never here.
+- The baseline must stay at about 5 of 30 and every lever must move the score: after any change to
+  the corpus or the questions re-run the dry run (`DRY_RUN.md` in the builder folder).
+- Not yet in the Drive mapping, the corner test (`[1-5]. */`) or the translations; all three
+  skip this folder on purpose until Robert decides.
+
 `0_vector_databases_intro.pptx` (7 slides, Slovak notes) is edited by Robert on Drive; pull
 before pushing. `recordings/` (July 2026, gitignored) describes the OLD notebooks.
 

@@ -25,6 +25,10 @@ Each translated notebook has its own "Open in Colab" badge. The translations wer
 
 All notebooks are committed **with executed outputs**, so they read like an article before you run a cell.
 
+## Retrieval challenge
+
+When you are through the modules, try [`Challenge_Retrieval`](Challenge_Retrieval/): a knowledge base of 449 documents (Czech, English, a little Slovak) of an invented IT services company, 30 questions with the right document for each, and a scorer. The starter finds the right document for 5 of 30 questions. The rest is yours: chunking, another embedding model, keyword search next to vectors, metadata, reranking. It needs no API key to start and runs in Colab or as plain Python files.
+
 ## How the notebooks are organised
 
 - **Numbered sections follow the videos.** A heading such as `## 2.2 Meaning or keywords? Hybrid search` is one video of the course (chapter 2, video 2). Read and run these top to bottom; this is the path for everyone.
