@@ -20,8 +20,8 @@
 #   docker run -d --name neo4j -p 7474:7474 -p 7687:7687 \
 #     -e NEO4J_AUTH=neo4j/password123 neo4j:5.26-community
 #
-# The install is large because of PyTorch, which only the optional local-model
-# section of the second ChromaDB notebook uses.
+# The install is large because of PyTorch, which the optional local-model
+# section of the second ChromaDB notebook and the reranker of the fourth use.
 
 # --- Vector databases ---
 chromadb==1.5.9
@@ -44,7 +44,7 @@ neo4j==6.4.1
 networkx==3.7
 pydantic>=2,<3
 
-# --- Optional local model (module 1, notebook 2, section 6) ---
+# --- Local models (module 1: optional section of notebook 2, reranker of notebook 4) ---
 transformers==5.23.0
 torch>=2.2
 accelerate

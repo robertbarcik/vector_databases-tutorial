@@ -14,6 +14,7 @@ Tento priečinok obsahuje materiály kurzu **Vector Databases** s notebookmi pre
 - `1. ChromaDB/1_Creating_Embeddings_using_Chroma_SLOVENCINA.ipynb`
 - `1. ChromaDB/2_Semantic_Search_and_RAG_with_ChromaDB_SLOVENCINA.ipynb`
 - `1. ChromaDB/3_Chunking_and_Overlap_with_ChromaDB_SLOVENCINA.ipynb`
+- `1. ChromaDB/4_Making_Retrieval_Better_SLOVENCINA.ipynb`
 - `2. Pinecone/1_Managed_Vector_Database_Pinecone_SLOVENCINA.ipynb`
 - `3. LlamaIndex/1_LlamaIndex_RAG_and_Document_Parsing_SLOVENCINA.ipynb`
 - `4. Graph_Databases/1_graph_fundamentals_neo4j_SLOVENCINA.ipynb`
