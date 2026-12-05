@@ -46,6 +46,27 @@ holds the shared key cell). **Change a built notebook in its builder, rebuild, r
 hand edit of the .ipynb is lost at the next build. Lecture notes and the filming plan:
 `training-ops/filming/vector-databases/`.
 
+## Levers notebook (`1. ChromaDB/4_Making_Retrieval_Better.ipynb`, since 2026-12-05)
+
+Eight levers measured on the Hanatek knowledge base of the challenge: multilingual embedding model,
+chunks with title, BM25 keyword search (plain Python, crude Czech stemmer), rank fusion + codes
+first, status filter, cross-encoder reranker (`mmarco-mMiniLMv2-L12-H384-v1`), question rewriting,
+a model that may say "nothing answers this". Two developer corners (Chroma's own `where_document`
+and cloud-only `search()`; a local e5 model, switched off).
+
+- **Not filmed, so no numbered sections** and no row in the Skillmea tab. If Robert films it, it
+  gets numbers then (1.8 onward) with the usual tab + README update.
+- Built by `training-ops/filming/vector-databases/build/build_levers_nb.py`; needs `OPENAI_API_KEY`.
+  It reads `challenge.py`, the corpus and `questions_practice.jsonl` from `../Challenge_Retrieval`
+  (downloaded from GitHub in Colab), keeps everything in memory and writes no files.
+- Its numbers (7 → 18 → 21 → 23 → 23 → 26 → 29 → 30 → 36 of 36 practice questions) are quoted in
+  the prose in words ("one in five", "the score did not move"). After any change to the corpus,
+  the practice set or a lever: re-execute, read every "What just happened?" against its output,
+  and run `training-ops/filming/challenges/retrieval/check_levers_on_challenge.py` (the same
+  functions must NOT reach 30 of 30 on the challenge sets; on 2026-12-05: 29 and 29).
+- Translations (CZ, SK) are not made yet: decided to follow after the December 2026 training.
+  Until then `nbtr.py verify` will report the missing editions for this one notebook.
+
 ## Retrieval challenge (`Challenge_Retrieval/`, since 2026-12-05)
 
 A scored hands-on, not a lecture: no numbered sections, no video, no chapter number (chapter 6 is

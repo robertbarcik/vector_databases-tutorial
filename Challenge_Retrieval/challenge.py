@@ -77,10 +77,13 @@ def pack_hidden(questions, passphrase):
     return json.dumps({"salt": salt.hex(), "mac": hmac.new(key, plain, "sha256").hexdigest(), "data": base64.b64encode(data).decode("ascii")})
 
 
-def load_questions(hidden=None):
-    """The public questions, or the hidden ones when you pass the passphrase."""
+def load_questions(hidden=None, practice=False):
+    """The public questions, or the hidden ones when you pass the passphrase.
+
+    practice=True gives the 36 practice questions of the notebook "Making retrieval better" instead.
+    """
     if hidden is None:
-        with open(_file("questions_public.jsonl"), encoding="utf-8") as f:
+        with open(_file("questions_practice.jsonl" if practice else "questions_public.jsonl"), encoding="utf-8") as f:
             return [json.loads(line) for line in f if line.strip()]
     blob = json.loads(_file("questions_hidden.enc").read_text(encoding="utf-8"))
     plain, key = _crypt(base64.b64decode(blob["data"]), hidden, bytes.fromhex(blob["salt"]))
@@ -107,12 +110,13 @@ def _clean(result):
     return out[:TOP_K]
 
 
-def score(search, hidden=None, show_misses=True, name=None):
+def score(search, hidden=None, show_misses=True, name=None, practice=False, quiet=False):
     """Run `search` on every question and print the score. Returns the details as a dict.
 
     search(question: str) -> list of up to 5 doc_ids, best first; an empty list means "the knowledge base has no answer".
+    practice=True scores on the practice questions; quiet=True prints nothing (the numbers are in the returned dict).
     """
-    questions = load_questions(hidden)
+    questions = load_questions(hidden, practice)
     rows, times, errors = [], [], []
     for q in questions:
         t0 = time.perf_counter()
@@ -126,8 +130,12 @@ def score(search, hidden=None, show_misses=True, name=None):
         rows.append({"id": q["id"], "category": q["category"], "hit": is_hit(q, result), "result": result,
                      "rank": rank, "outdated": [d for d in result if d in q.get("forbidden", [])]})
 
-    which = "hidden" if hidden else "public"
+    which = "hidden" if hidden else ("practice" if practice else "public")
     hits = sum(r["hit"] for r in rows)
+    median = statistics.median(times)
+    details = {"set": which, "hits": hits, "of": len(rows), "median_seconds": median, "rows": rows, "errors": errors}
+    if quiet:
+        return details
     print(f"Retrieval challenge · {which} set · {len(rows)} questions")
     print("-" * 78)
     for cat in dict.fromkeys(r["category"] for r in rows):
@@ -135,7 +143,6 @@ def score(search, hidden=None, show_misses=True, name=None):
         bar = "".join("█" if r["hit"] else "·" for r in part)
         print(f"  {cat:15} {sum(r['hit'] for r in part):2}/{len(part):<2} {bar:8} {CATEGORY_HINT.get(cat, '')}")
     print("-" * 78)
-    median = statistics.median(times)
     print(f"  SCORE {hits}/{len(rows)}      median {median:.2f} s per question")
     if show_misses:
         missed = [r for r in rows if not r["hit"]]
@@ -144,8 +151,9 @@ def score(search, hidden=None, show_misses=True, name=None):
                   + ("\n  (* = the right document was there, but so was an outdated version)" if any(r["outdated"] and r["rank"] for r in missed) else ""))
     for e in errors[:5]:
         print("  error in your search():", e)
-    print(f"\n  For the ranking sheet:  {name or 'your name'} | {which} | {hits}/{len(rows)} | {median:.2f} s")
-    return {"set": which, "hits": hits, "of": len(rows), "median_seconds": median, "rows": rows, "errors": errors}
+    if not practice:
+        print(f"\n  For the ranking sheet:  {name or 'your name'} | {which} | {hits}/{len(rows)} | {median:.2f} s")
+    return details
 
 
 def score_passages(search_passages, hidden=None):

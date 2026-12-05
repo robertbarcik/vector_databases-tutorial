@@ -38,9 +38,15 @@ challenge.score(search, hidden="the passphrase") # the hidden set, once, near th
 
 The scorer prints one row per kind of question and says why that kind is hard. That table is your map.
 
+## Your toolbox, and how the ranking works
+
+The notebook [`4_Making_Retrieval_Better`](../1.%20ChromaDB/4_Making_Retrieval_Better.ipynb) in the ChromaDB folder has eight levers, each as a function you can copy: a multilingual embedding model, chunks with titles, keyword search, hybrid search, metadata filters, a reranker, rewriting the question, and a check for "nothing answers this". All eight together reach 29 of 30 here, at the price of two calls to a language model and several seconds for every question.
+
+**The ranking has two columns: hits first, seconds per question second.** The scorer prints both. Reaching the same score faster, by using the expensive levers only where a question needs them, counts as better. And one question is still open.
+
 ## Extra levels
 
-- **Fast:** keep your score with a median under one second per question.
+- **No model calls:** how far do you get with embeddings, keywords, metadata and a reranker only?
 - **The passage, not only the document:** `challenge.score_passages(search_passages)`, see the notebook.
 - **No key:** reach your score without a paid API.
 
@@ -53,6 +59,7 @@ The scorer prints one row per kind of question and says why that kind is hard. T
 | `challenge.py` | data loading and the scorer (standard library only) |
 | `corpus.jsonl` | the knowledge base: `doc_id`, `title`, `lang`, `type`, `status`, `updated`, `text` |
 | `questions_public.jsonl` | 30 questions with `gold` (right documents) and `forbidden` (outdated versions) |
+| `questions_practice.jsonl` | 36 more questions about other documents, used by the notebook `4_Making_Retrieval_Better` |
 | `questions_hidden.enc` | 30 more, encrypted until the passphrase is announced |
 
 The company, its people and its customers are invented. The texts were written with a language model from a fixed set of facts.
