@@ -59,8 +59,14 @@ and cloud-only `search()`; a local e5 model, switched off).
 - Built by `training-ops/filming/vector-databases/build/build_levers_nb.py`; needs `OPENAI_API_KEY`.
   It reads `challenge.py`, the corpus and `questions_practice.jsonl` from `../Challenge_Retrieval`
   (downloaded from GitHub in Colab), keeps everything in memory and writes no files.
-- Its numbers (7 → 18 → 21 → 23 → 23 → 26 → 29 → 30 → 36 of 36 practice questions) are quoted in
-  the prose in words ("one in five", "the score did not move"). After any change to the corpus,
+- Its numbers (7 → 17 or 18 → 21 → 23 → 23 → 26 → 29 → 30 → 36 of 36 practice questions; lever 1
+  moves by one between runs because the embedding API is not bit-stable) are quoted in
+  the prose in words ("one in five", "the score did not move").
+- `embed()` waits and retries on a rate limit (up to 60 times, 5 to 15 s apart) because a whole room
+  on one key starts at once. Rehearsed 2026-12-05 with
+  `training-ops/filming/challenges/retrieval/rehearse_15_embeddings.py`: 15 parallel runs, 16.9M
+  tokens against a limit of 5M per minute, all done after 114 s, none failed (without the wait 13 of
+  15 crashed). Do not remove it. After any change to the corpus,
   the practice set or a lever: re-execute, read every "What just happened?" against its output,
   and run `training-ops/filming/challenges/retrieval/check_levers_on_challenge.py` (the same
   functions must NOT reach 30 of 30 on the challenge sets; on 2026-12-05: 29 and 29).
