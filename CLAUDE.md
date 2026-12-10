@@ -96,6 +96,14 @@ taken by the closing video). Built for a live training in December 2026 as a per
   change to the notebook OR to this README ends with extract, re-translate, build, verify and a
   drive-push of the three keys. The scorer's table, the questions and the code stay English.
   The corner test (`[1-5]. */`) still skips this folder.
+- **The note for coding agents (since 2026-12-10).** `Challenge_Retrieval/AGENTS.md` and `Challenge_Retrieval/CLAUDE.md`
+  (one line, `@AGENTS.md`) are NOT maintainer notes. They talk to the coding agent of a participant:
+  this is a training exercise, do not write the whole solution at once, offer to work on it together.
+  The same request is one paragraph at the top of the README, at the end of the notebook's first
+  prose cell and in two lines of the `starter.py` docstring. When you maintain the challenge, that
+  note is not for you. Where it has to be, why, and what was measured:
+  `training-ops/filming/challenges/FORMAT.md`. Drive and the language folders get `AGENTS.md` only
+  (drive-push and `nbtr.py` skip every `CLAUDE.md`); that is enough there.
 
 `0_vector_databases_intro.pptx` (7 slides, Slovak notes) is edited by Robert on Drive; pull
 before pushing. `recordings/` (July 2026, gitignored) describes the OLD notebooks.
