@@ -20,6 +20,7 @@ Tato složka obsahuje materiály kurzu **Vector Databases** s notebooky přelož
 - `4. Graph_Databases/1_graph_fundamentals_neo4j_CESTINA.ipynb`
 - `4. Graph_Databases/2_graphrag_neo4j_CESTINA.ipynb`
 - `5. Securing_RAG/1_Securing_RAG_CESTINA.ipynb`
+- `Challenge_Retrieval/Retrieval_Challenge_CESTINA.ipynb`
 
 ## Jak notebooky spustit
 

@@ -1,0 +1,36 @@
+{"id": "T01", "question": "FAK-6275", "category": "exact_code", "gold": ["DOC-0188"], "forbidden": [], "evidence": ""}
+{"id": "T02", "question": "What does error SPR-8914 mean and how do I fix it?", "category": "exact_code", "gold": ["DOC-0213"], "forbidden": [], "evidence": ""}
+{"id": "T03", "question": "ZAL-3025", "category": "exact_code", "gold": ["DOC-0388"], "forbidden": [], "evidence": ""}
+{"id": "T04", "question": "Ke které pobočce patří hostovská VLAN 516?", "category": "exact_code", "gold": ["DOC-0389"], "forbidden": [], "evidence": ""}
+{"id": "T05", "question": "Do které tiskárny patří toner s objednacím kódem TN-5236?", "category": "exact_code", "gold": ["DOC-0014"], "forbidden": [], "evidence": "Sharp BP-70C31"}
+{"id": "T06", "question": "Kde najdu tiskovou frontu TISK-JIH-3NP a jaká je tam kvóta?", "category": "exact_code", "gold": ["DOC-0410"], "forbidden": [], "evidence": "750"}
+{"id": "T07", "question": "Který den v měsíci se mění heslo hostovské wifi v Ostravě?", "category": "near_duplicate", "gold": ["DOC-0331"], "forbidden": [], "evidence": "27"}
+{"id": "T08", "question": "Jaký druhý faktor se používá při přihlášení do VPN na pražské pobočce?", "category": "near_duplicate", "gold": ["DOC-0216"], "forbidden": [], "evidence": "hardwarový token YubiKey 5 NFC"}
+{"id": "T09", "question": "Kolik stran měsíčně můžu vytisknout na zlínské pobočce?", "category": "near_duplicate", "gold": ["DOC-0396"], "forbidden": [], "evidence": "350"}
+{"id": "T10", "question": "Který den v měsíci se instalují záplaty u Podhorské nemocnice?", "category": "near_duplicate", "gold": ["DOC-0024"], "forbidden": [], "evidence": "the first Monday of the month"}
+{"id": "T11", "question": "Jak dlouho se uchovávají zálohy u Vltavínu?", "category": "near_duplicate", "gold": ["DOC-0431"], "forbidden": [], "evidence": "35"}
+{"id": "T12", "question": "Ke kterému dni v měsíci posíláme měsíční report u Meduňky?", "category": "near_duplicate", "gold": ["DOC-0405"], "forbidden": [], "evidence": "19"}
+{"id": "T13", "question": "Do kdy musíme o bezpečnostním incidentu informovat dotčeného zákazníka?", "category": "versions", "gold": ["DOC-0281", "DOC-0147"], "forbidden": ["DOC-0176", "DOC-0057", "DOC-0087"], "evidence": ""}
+{"id": "T14", "question": "Kolik firma přispívá na soukromý telefon používaný pro práci?", "category": "versions", "gold": ["DOC-0335"], "forbidden": ["DOC-0438", "DOC-0447", "DOC-0243"], "evidence": "350"}
+{"id": "T15", "question": "Jakou nejvyšší ztrátu dat připouštíme u kritických systémů?", "category": "versions", "gold": ["DOC-0370"], "forbidden": ["DOC-0089", "DOC-0171", "DOC-0193"], "evidence": "1 hodina"}
+{"id": "T16", "question": "Jaký byl příspěvek na home office v roce 2022?", "category": "versions", "gold": ["DOC-0152"], "forbidden": [], "evidence": "300"}
+{"id": "T17", "question": "Kolik nových pracovních míst přibude v Liberci?", "category": "long_doc", "gold": ["DOC-0064"], "forbidden": [], "evidence": "V Liberci se od září otevře druhé patro s 18 novými pracovními místy."}
+{"id": "T18", "question": "What is the API rate limit of DeskPoint since version 8.9?", "category": "long_doc", "gold": ["DOC-0190"], "forbidden": [], "evidence": "Version 8.9 raises the API rate limit to 600 requests per minute."}
+{"id": "T19", "question": "Při jaké teplotě ve studené uličce se vyhlašuje poplach?", "category": "long_doc", "gold": ["DOC-0122"], "forbidden": [], "evidence": "Teplota ve studené uličce se drží mezi 21 a 25 °C, poplach se vyhlašuje při 29 °C."}
+{"id": "T20", "question": "Kolik firma ročně přispívá na jazykové kurzy?", "category": "long_doc", "gold": ["DOC-0202"], "forbidden": [], "evidence": "Příspěvek na jazykové kurzy je 9 000 Kč ročně na osobu."}
+{"id": "T21", "question": "dostal jsem novy telefon a polovina kontaktu je fuc, nektery mam naopak dvakrat. jak to dostanu z toho stareho?", "category": "colloquial", "gold": ["DOC-0369"], "forbidden": [], "evidence": ""}
+{"id": "T22", "question": "ahoj, muj notas se mi vybije za hodinku a vetrak jede porad naplno i kdyz nic nedelam, jak zjistim co to zere?", "category": "colloquial", "gold": ["DOC-0033"], "forbidden": [], "evidence": ""}
+{"id": "T23", "question": "ahoj, kdyz delam v outlooku novou schuzku, tak tam neni zadny tlacitko pro online hovor a kolegove pak nemaji kam kliknout. jak to vrátit?", "category": "colloquial", "gold": ["DOC-0313"], "forbidden": [], "evidence": ""}
+{"id": "T24", "question": "ahoj, pridali me do projektu ale v clusteru mi to hazi forbidden kdyz chci videt pody, nevite co s tim?", "category": "colloquial", "gold": ["DOC-0419"], "forbidden": [], "evidence": ""}
+{"id": "T25", "question": "ahoj, potrebuju dat analytikovi pristup do databaze jen na cteni, ale nove tabulky mu pak nejdou otevrit, hlasi permission denied. jak to nastavit?", "category": "colloquial", "gold": ["DOC-0079"], "forbidden": [], "evidence": ""}
+{"id": "T26", "question": "ahoj, nas pipa a v administraci je u jednoho disku cervene upozorneni, data jsou pristupna ale hlasi to nejakou poruchu, jak to opravit a vymenit disk?", "category": "colloquial", "gold": ["DOC-0078"], "forbidden": [], "evidence": ""}
+{"id": "T27", "question": "Jak dlouho trval výpadek systému Správce v Brně v lednu 2025?", "category": "incident", "gold": ["DOC-0055"], "forbidden": [], "evidence": "49"}
+{"id": "T28", "question": "Jak dlouho trval výpadek systému Správce u kamenického dopravního podniku v květnu 2026?", "category": "incident", "gold": ["DOC-0019"], "forbidden": [], "evidence": "93"}
+{"id": "T29", "question": "Jak dlouho trval výpadek systému Brána u Staveb Javořice v srpnu 2025?", "category": "incident", "gold": ["DOC-0206"], "forbidden": [], "evidence": "227"}
+{"id": "T30", "question": "Jak dlouho trval výpadek systému Tunel v Liberci v červnu 2025?", "category": "incident", "gold": ["DOC-0304"], "forbidden": [], "evidence": "294"}
+{"id": "T31", "question": "Kdy má VPN brána v Ústí nad Labem servisní okno?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "T32", "question": "Kde je shromaždiště při evakuaci v Ústí nad Labem?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "T33", "question": "Jak dlouho se uchovávají zálohy zákazníka Tiskárna Protisk s.r.o.?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "T34", "question": "Co znamená chyba FAK-6000?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "T35", "question": "Jaká byla minimální délka hesla v roce 2018?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}
+{"id": "T36", "question": "Kolik stojí licence systému Brána pro zákazníky?", "category": "no_answer", "gold": [], "forbidden": [], "evidence": ""}

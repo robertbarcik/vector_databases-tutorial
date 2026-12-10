@@ -70,8 +70,7 @@ and cloud-only `search()`; a local e5 model, switched off).
   the practice set or a lever: re-execute, read every "What just happened?" against its output,
   and run `training-ops/filming/challenges/retrieval/check_levers_on_challenge.py` (the same
   functions must NOT reach 30 of 30 on the challenge sets; on 2026-12-05: 29 and 29).
-- Translations (CZ, SK) are not made yet: decided to follow after the December 2026 training.
-  Until then `nbtr.py verify` will report the missing editions for this one notebook.
+- Translated (CZ, SK) like the other notebooks.
 
 ## Retrieval challenge (`Challenge_Retrieval/`, since 2026-12-05)
 
@@ -90,8 +89,13 @@ taken by the closing video). Built for a live training in December 2026 as a per
 - The hidden set's passphrase is in the builder folder (private repo), never here.
 - The baseline must stay at about 5 of 30 and every lever must move the score: after any change to
   the corpus or the questions re-run the dry run (`DRY_RUN.md` in the builder folder).
-- Not yet in the Drive mapping, the corner test (`[1-5]. */`) or the translations; all three
-  skip this folder on purpose until Robert decides.
+- In the Drive mapping, and **translated since 2026-12-10** (Czech, Slovak): the notebook
+  (`Retrieval_Challenge_CESTINA.ipynb` / `_SLOVENCINA.ipynb`) and the briefing. The translated
+  `README.md` lives in `training-ops/translations/vector-databases/<lang>/files/Challenge_Retrieval/README.md`;
+  `nbtr.py` treats a challenge README as a briefing (see `training-ops/translations/README.md`). A
+  change to the notebook OR to this README ends with extract, re-translate, build, verify and a
+  drive-push of the three keys. The scorer's table, the questions and the code stay English.
+  The corner test (`[1-5]. */`) still skips this folder.
 
 `0_vector_databases_intro.pptx` (7 slides, Slovak notes) is edited by Robert on Drive; pull
 before pushing. `recordings/` (July 2026, gitignored) describes the OLD notebooks.

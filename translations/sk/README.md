@@ -20,6 +20,7 @@ Tento priečinok obsahuje materiály kurzu **Vector Databases** s notebookmi pre
 - `4. Graph_Databases/1_graph_fundamentals_neo4j_SLOVENCINA.ipynb`
 - `4. Graph_Databases/2_graphrag_neo4j_SLOVENCINA.ipynb`
 - `5. Securing_RAG/1_Securing_RAG_SLOVENCINA.ipynb`
+- `Challenge_Retrieval/Retrieval_Challenge_SLOVENCINA.ipynb`
 
 ## Ako notebooky spustiť
 
