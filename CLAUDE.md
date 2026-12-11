@@ -35,7 +35,7 @@ technical parts are not filmed.
 
 | Folder | Notebooks | Built by |
 |---|---|---|
-| `1. ChromaDB` | embeddings, semantic search + RAG, chunking and overlap | 2026-09 builders are gone; the .ipynb is the source (one-off scripts, latest `restructure_2026_11_22.py`) |
+| `1. ChromaDB` | embeddings, semantic search + RAG, chunking and overlap | 2026-09 builders are gone; the .ipynb is the source (one-off scripts: `restructure_2026_11_22.py`, for notebook 3 `rework_chunking_nb_2026_12_11.py`) |
 | `2. Pinecone` | `1_Managed_Vector_Database_Pinecone.ipynb` + `articles_400.csv` | `build_pinecone_nb.py`, `make_articles_400.py` |
 | `3. LlamaIndex` | `1_LlamaIndex_RAG_and_Document_Parsing.ipynb` + `livestock_poultry.pdf` + `livestock_poultry_parsed.md` | `build_llamaindex_nb.py`, `make_parsed_fallback.py` |
 | `4. Graph_Databases` | graph fundamentals with Neo4j, `2_graphrag_neo4j.ipynb` | the .ipynb is the source (same one-off script) |
@@ -45,6 +45,32 @@ Builders live in `training-ops/filming/vector-databases/build/` (never in this r
 holds the shared key cell). **Change a built notebook in its builder, rebuild, re-execute.** A
 hand edit of the .ipynb is lost at the next build. Lecture notes and the filming plan:
 `training-ops/filming/vector-databases/`.
+
+## Chunking notebook (`1. ChromaDB/3_Chunking_and_Overlap_with_ChromaDB.ipynb`, reworked 2026-12-11)
+
+A reading of sections 1.6 and 1.7 before a live run showed that the experiments could be taken the
+wrong way round ("distance 0 after 200 words" as "200 words are enough"), so the pictures and the
+prose were rebuilt (the headings and the storyline stayed; the videos of 1.6 and
+1.7 show the older pictures and say the same things).
+
+- **Never write "the vector of the full text".** The vector Chroma keeps for an article is the vector
+  of its first 254 word pieces. The experiment compares against "the vector in the store"
+  (`stored_vector`, read from `cyber_docs`).
+- **Two rulers, both named in the text:** word pieces (the embedding model's tokens; the ceiling of
+  256 is counted in them, 254 after the start and end markers) and `tiktoken` tokens (chunk sizes).
+  `count_pieces()` and `read_part()` use the model's own tokenizer file from Chroma's model cache
+  (`embedding_functions.ONNXMiniLM_L6_V2.DOWNLOAD_PATH`, an internal of chromadb 1.5.9: check it when
+  the pin moves). A 256-token chunk is longer than 256 word pieces; the picture hatches what falls off.
+- **One colour per article in every picture** (`COLORS`, defined in the first picture cell).
+- **The yardstick of 1.7 is three marks for the top result:** `whole` / `cut` / `miss` (`mark()`,
+  `MARKS`). The labels are printed in pictures, so translations keep them in English with a gloss.
+- Numbers the prose quotes (re-read them after every re-execution): 194 of 432 words read; 575 word
+  pieces against 538 tokens; longest chunk 115 word pieces; filled 0.18 / hollow 0.38; document level
+  0.858, chunk 0.696, "no ceiling" 0.863 and place 3; 11 of 12 and 12 of 12; means 0.63 against 0.46;
+  marks at 32 tokens 6 miss, 5 cut, 1 whole; the post-quantum question misses at every size because
+  token 512 of that article falls inside the word "post-quantum".
+- The rework inserted five cells. Translations are keyed by cell number, so a change that inserts or
+  removes cells needs a remap of the `tr/` files (`remap_tr_chunking_2026_12_11.py` shows how).
 
 ## Levers notebook (`1. ChromaDB/4_Making_Retrieval_Better.ipynb`, since 2026-12-05)
 
