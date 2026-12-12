@@ -35,10 +35,10 @@ technical parts are not filmed.
 
 | Folder | Notebooks | Built by |
 |---|---|---|
-| `1. ChromaDB` | embeddings, semantic search + RAG, chunking and overlap | 2026-09 builders are gone; the .ipynb is the source (one-off scripts: `restructure_2026_11_22.py`, for notebook 3 `rework_chunking_nb_2026_12_11.py`) |
+| `1. ChromaDB` | embeddings, semantic search + RAG, chunking and overlap | 2026-09 builders are gone; the .ipynb is the source (one-off scripts: `restructure_2026_11_22.py`, for notebook 3 `rework_chunking_nb_2026_12_11.py` and `rework_chunking_nb_2026_12_12.py`) |
 | `2. Pinecone` | `1_Managed_Vector_Database_Pinecone.ipynb` + `articles_400.csv` | `build_pinecone_nb.py`, `make_articles_400.py` |
 | `3. LlamaIndex` | `1_LlamaIndex_RAG_and_Document_Parsing.ipynb` + `livestock_poultry.pdf` + `livestock_poultry_parsed.md` | `build_llamaindex_nb.py`, `make_parsed_fallback.py` |
-| `4. Graph_Databases` | graph fundamentals with Neo4j, `2_graphrag_neo4j.ipynb` | the .ipynb is the source (same one-off script) |
+| `4. Graph_Databases` | graph fundamentals with Neo4j, `2_graphrag_neo4j.ipynb` | the .ipynb is the source (one-off scripts, last: `rework_graph_nb1_2026_12_12.py`, `rework_graph_nb2_2026_12_12.py`) |
 | `5. Securing_RAG` | `1_Securing_RAG.ipynb` + `support_tickets_raw.jsonl` | `build_security_nb.py` |
 
 Builders live in `training-ops/filming/vector-databases/build/` (never in this repo; `nbkit.py`
@@ -46,7 +46,7 @@ holds the shared key cell). **Change a built notebook in its builder, rebuild, r
 hand edit of the .ipynb is lost at the next build. Lecture notes and the filming plan:
 `training-ops/filming/vector-databases/`.
 
-## Chunking notebook (`1. ChromaDB/3_Chunking_and_Overlap_with_ChromaDB.ipynb`, reworked 2026-12-11)
+## Chunking notebook (`1. ChromaDB/3_Chunking_and_Overlap_with_ChromaDB.ipynb`, reworked 2026-12-11 and 12-12)
 
 A reading of sections 1.6 and 1.7 before a live run showed that the experiments could be taken the
 wrong way round ("distance 0 after 200 words" as "200 words are enough"), so the pictures and the
@@ -56,7 +56,7 @@ prose were rebuilt (the headings and the storyline stayed; the videos of 1.6 and
 - **Never write "the vector of the full text".** The vector Chroma keeps for an article is the vector
   of its first 254 word pieces. The experiment compares against "the vector in the store"
   (`stored_vector`, read from `cyber_docs`).
-- **Two rulers, both named in the text:** word pieces (the embedding model's tokens; the ceiling of
+- **Two units of length, both named in the text** (never "rulers": the word made no sense in Slovak): word pieces (the embedding model's tokens; the ceiling of
   256 is counted in them, 254 after the start and end markers) and `tiktoken` tokens (chunk sizes).
   `count_pieces()` and `read_part()` use the model's own tokenizer file from Chroma's model cache
   (`embedding_functions.ONNXMiniLM_L6_V2.DOWNLOAD_PATH`, an internal of chromadb 1.5.9: check it when
@@ -69,8 +69,15 @@ prose were rebuilt (the headings and the storyline stayed; the videos of 1.6 and
   0.858, chunk 0.696, "no ceiling" 0.863 and place 3; 11 of 12 and 12 of 12; means 0.63 against 0.46;
   marks at 32 tokens 6 miss, 5 cut, 1 whole; the post-quantum question misses at every size because
   token 512 of that article falls inside the word "post-quantum".
-- The rework inserted five cells. Translations are keyed by cell number, so a change that inserts or
-  removes cells needs a remap of the `tr/` files (`remap_tr_chunking_2026_12_11.py` shows how).
+- **Second pass on 2026-12-12** (Robert's and Janka's reading of the Slovak edition; 71 cells): the
+  concept picture under "Why is there a ceiling at all?" (`img/why_ceiling_*.png`), "Would a model that
+  reads everything fix it?" as its own part with three bars, the part "How to test a search: a question,
+  the right document, a gold phrase", the twelve-question cell split into test set, measurement and
+  picture (four bars first, the picture per question as detail), the three panels of 1.7 redrawn as
+  bars with a sentence on what cost means (tokens of the three best chunks), the two overlap heatmaps
+  replaced by two bar charts in two cells. A cell that only draws starts with `# Picture only:`.
+- Translations are keyed by cell number, so a change that inserts or removes cells needs a remap of the
+  `tr/` files: `training-ops/translations/remap_tr.py` (see the translations README).
 
 ## Levers notebook (`1. ChromaDB/4_Making_Retrieval_Better.ipynb`, since 2026-12-05)
 
@@ -88,6 +95,15 @@ and cloud-only `search()`; a local e5 model, switched off).
 - Its numbers (7 → 17 or 18 → 21 → 23 → 23 → 26 → 29 → 30 → 36 of 36 practice questions; lever 1
   moves by one between runs because the embedding API is not bit-stable) are quoted in
   the prose in words ("one in five", "the score did not move").
+- **Pictures and explanations added 2026-12-12** (the lever functions did not change; 73 cells): what the
+  knowledge base holds, one card per kind of question, lever 2 with one question against the printing
+  guides of twelve sites (the place of the Zlín guide without the title moves between 4 and 5 from run
+  to run, so the prose says "not the closest"), lever 3 in two parts ("what is a word?" with links to
+  simplemma, MorphoDiTa and the `czech` analyzer of Elasticsearch; BM25 with three ideas, links to
+  rank-bm25 and bm25s, and a picture of one question word by word), lever 4 with two ranked lists and
+  the merged one (place 9 by meaning, 4 by words, 3 merged), lever 6 with the concept picture
+  `img/embedding_vs_reranker_*.png`, a table of strengths and weak spots, and one question before and
+  after (place 11 to 1). Re-read these numbers against the output after every re-execution.
 - `embed()` waits and retries on a rate limit (up to 60 times, 5 to 15 s apart) because a whole room
   on one key starts at once. Rehearsed 2026-12-05 with
   `training-ops/filming/challenges/retrieval/rehearse_15_embeddings.py`: 15 parallel runs, 16.9M
@@ -95,7 +111,10 @@ and cloud-only `search()`; a local e5 model, switched off).
   15 crashed). Do not remove it. After any change to the corpus,
   the practice set or a lever: re-execute, read every "What just happened?" against its output,
   and run `training-ops/filming/challenges/retrieval/check_levers_on_challenge.py` (the same
-  functions must NOT reach 30 of 30 on the challenge sets; on 2026-12-05: 29 and 29).
+  functions must NOT reach 30 of 30 on the challenge sets; on 2026-12-05: 29 and 29; on 2026-12-12,
+  with the same functions: 30 on the public set and 29 on the hidden one, so the last public point
+  depends on the run. The ranking's second column, seconds per question, is what keeps a copy of
+  the notebook from winning).
 - Translated (CZ, SK) like the other notebooks.
 
 ## Retrieval challenge (`Challenge_Retrieval/`, since 2026-12-05)
@@ -163,6 +182,22 @@ before pushing. `recordings/` (July 2026, gitignored) describes the OLD notebook
   in Colab the notebooks install tarball 5.26.30 + Java 17 (verified live in Colab 2026-11-22).
 - Data files are fetched from GitHub raw inside the notebooks, so a new data file works in
   Colab only after it is pushed to `main`.
+- **Concept pictures (since 2026-12-12):** a schema without data is a PNG in `img/` at the repo root,
+  in three languages (`<name>_en.png`, `_cs.png`, `_sk.png`), made by
+  `training-ops/filming/vector-databases/build/make_concept_pictures.py` and shown in a markdown cell
+  through its raw GitHub URL (`<img src=".../main/img/<name>_en.png" alt="..." width="950">`). So a new
+  picture shows only after a push. `nbtr.py` points the translated editions at `_cs` / `_sk` and
+  refuses to build when one is missing. `img/` is not in the Drive mapping and does not need to be.
+  Charts of measured data stay matplotlib cells with English labels.
+- **Graph notebooks, reworked 2026-12-12.** Notebook 1 (60 cells): the practice part starts with an
+  empty database, the picture `img/cypher_drawing_*.png`, "Cypher, one step at a time" (CREATE, the two
+  stored lists, MATCH and RETURN, filter, relationship, direction, all in one), in 4.2 a picture of the
+  shape of the company graph drawn from the database, one employee with everything attached, `count()`
+  and `collect()` each on a one-hop query. Notebook 2 (56 cells): the picture `img/three_ways_*.png`,
+  "Path (b) had it easy" (entity linking, a full-text index over node names, `find_nodes()`), "Before
+  (c): what our GraphRAG is, and what it is not", (c) step by step and then as `graphrag()`, and a
+  router with a two-field schema (`Route`, `route()`) that sends a question to the graph or to the
+  vector search.
 - Classroom voice rules: `ADK-tutorial/CLAUDE.md`.
 
 ## Refresh outputs
